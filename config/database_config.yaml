@@ -1,0 +1,31 @@
+# config.yaml - MySQL数据库配置
+database:
+  # MySQL 特定配置
+  mysql:
+    driver: "pymysql"       # 驱动选项：pymysql 或 mysqlconnector
+    host: "rm-bp1ex2175r2y011fy6o.mysql.rds.aliyuncs.com"       # 数据库主机
+    port: 3306              # 端口
+    database: "auto_test_manager"  # 数据库名
+    username: "southtwilight"    # 数据库用户名
+    password: "015203!nie"    # 数据库密码
+    charset: "utf8mb4"      # 字符集，支持完整的UTF-8（包括emoji）
+    pool_size: 5            # 连接池大小
+    max_overflow: 10        # 最大溢出连接数
+    pool_recycle: 3600      # 连接回收时间（秒）
+
+  # 通用配置
+  echo_sql: false          # 是否在控制台输出SQL语句（调试时设为true）
+
+# 测试用例扫描配置
+test_cases:
+  root_path: "G:/project/python"
+  patterns:
+    - "*.py"
+    - "*.robot"
+
+# 调度器配置
+scheduler:
+  enabled: true
+  start_time: "23:00"
+  end_time: "08:00"
+  check_interval: 5
